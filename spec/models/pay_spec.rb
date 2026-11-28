@@ -231,4 +231,34 @@ RSpec.describe Pay, type: :model do
       end
     end
   end
+
+  describe "#default_preset_title" do
+    let(:user) { create(:user) }
+    let(:titles) { user.preset_titles.order(:id).to_a }
+
+    it "課金記録がないときは、1つ目のタイトルを返すこと" do
+      expect(user.default_preset_title).to eq(titles.first)
+    end
+
+    it "課金記録があるときは、最後に登録した記録のタイトルを返すこと" do
+      create(:pay, user: user, preset_title: titles[1], paid_at: Date.new(2025, 10, 1))
+      create(:pay, user: user, preset_title: titles[2], paid_at: Date.new(2025, 10, 2))
+
+      expect(user.default_preset_title).to eq(titles[2])
+    end
+
+    it "最後に登録した記録は、日付ではなく、登録した順で決まること" do
+      create(:pay, user: user, preset_title: titles[1], paid_at: Date.new(2025, 10, 20))
+      create(:pay, user: user, preset_title: titles[2], paid_at: Date.new(2025, 10, 1))
+
+      expect(user.default_preset_title).to eq(titles[2])
+    end
+
+    it "ほかのユーザーの記録は、影響しないこと" do
+      other = create(:user)
+      create(:pay, user: other, preset_title: other.preset_titles.order(:id).second)
+
+      expect(user.default_preset_title).to eq(titles.first)
+    end
+  end
 end

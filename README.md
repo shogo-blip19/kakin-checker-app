@@ -306,4 +306,4 @@
   ## 12. データベース設計
 
 ### ER図
-![課金チェッカー ER図](https://gyazo.com/a52eea179325128766c7de96f6735b92)
+https://gyazo.com/a52eea179325128766c7de96f6735b92
