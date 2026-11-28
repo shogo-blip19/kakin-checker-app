@@ -19,7 +19,7 @@ class UsersController < ApplicationController
         else
             @user.build_budget if @user.budget.nil?
             @initial_step = 0
-            render :new, status: :unprocessable_entity
+            render :new, status: :unprocessable_content
         end
     end
 

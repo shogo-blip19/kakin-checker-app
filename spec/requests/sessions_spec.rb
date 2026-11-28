@@ -39,7 +39,7 @@ RSpec.describe "Sessions", type: :request do
       before { post login_path, params: { email: user.email, password: "wrong_password" } }
 
       it "422で、ログイン画面が再表示されること" do
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("メールアドレスまたはパスワードが正しくありません。")
       end
 
@@ -59,7 +59,7 @@ RSpec.describe "Sessions", type: :request do
       it "パスワードが違う場合と同じメッセージが表示されること" do
         post login_path, params: { email: "nobody@example.com", password: "password123" }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("メールアドレスまたはパスワードが正しくありません。")
       end
     end

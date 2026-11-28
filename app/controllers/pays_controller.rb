@@ -25,7 +25,7 @@ class PaysController < ApplicationController
     if @pay.save
       redirect_to home_path, notice: t(".success")
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 

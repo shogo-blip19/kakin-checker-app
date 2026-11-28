@@ -9,7 +9,7 @@ class SessionsController < ApplicationController
       redirect_to home_path, notice: t(".success")
     else
       flash.now[:alert] = t(".failure")
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
