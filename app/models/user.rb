@@ -20,4 +20,9 @@ class User < ApplicationRecord
 
     budget.over?(pays.in_month(date).sum(:amount))
   end
+
+  # 課金登録画面で、最初に選んでおくタイトル（前回の課金で選んだもの。なければ、1つ目）
+  def default_preset_title
+    pays.order(created_at: :desc, id: :desc).first&.preset_title || preset_titles.order(:id).first
+  end
 end
