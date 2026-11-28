@@ -151,14 +151,14 @@ end
       it "別の項目でエラーになっても、予算の入力欄が表示されること" do
         post users_path, params: valid_params.deep_merge(user: { email: "", budget_attributes: { amount: "" } })
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("user[budget_attributes][amount]")
       end
 
 
       it "失敗時のステータスが422であること" do
         post users_path, params: valid_params.deep_merge(user: { email: nil })
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end

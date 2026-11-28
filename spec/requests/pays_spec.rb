@@ -136,7 +136,7 @@ RSpec.describe "Pays", type: :request do
             params = valid_params.deep_merge(pay: { amount: value })
 
             expect { post pays_path, params: params }.not_to change(Pay, :count)
-            expect(response).to have_http_status(:unprocessable_entity)
+            expect(response).to have_http_status(:unprocessable_content)
           end
         end
 
@@ -152,7 +152,7 @@ RSpec.describe "Pays", type: :request do
           params = valid_params.deep_merge(pay: { paid_at: (Date.current + 1.day).to_s })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
           expect(response.body).to include("課金日は今日以前の日付を入力してください")
         end
 
@@ -160,7 +160,7 @@ RSpec.describe "Pays", type: :request do
           params = valid_params.deep_merge(pay: { paid_at: "" })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
       end
 
@@ -169,14 +169,14 @@ RSpec.describe "Pays", type: :request do
           params = valid_params.deep_merge(pay: { preset_title_id: "" })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
 
         it "存在しないタイトルIDの場合、保存されないこと" do
           params = valid_params.deep_merge(pay: { preset_title_id: "0" })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
 
         it "他のユーザーのタイトルIDを送っても、保存されず、エラーメッセージが表示されること" do
@@ -184,7 +184,7 @@ RSpec.describe "Pays", type: :request do
           params = valid_params.deep_merge(pay: { preset_title_id: other_title.id })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
           expect(response.body).to include("ゲームタイトルは選択できません")
         end
       end
