@@ -136,7 +136,7 @@ RSpec.describe "Pays", type: :request do
             params = valid_params.deep_merge(pay: { amount: value })
 
             expect { post pays_path, params: params }.not_to change(Pay, :count)
-            expect(response).to have_http_status(:unprocessable_entity)
+            expect(response).to have_http_status(:unprocessable_content)
           end
         end
 
@@ -152,7 +152,7 @@ RSpec.describe "Pays", type: :request do
           params = valid_params.deep_merge(pay: { paid_at: (Date.current + 1.day).to_s })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
           expect(response.body).to include("課金日は今日以前の日付を入力してください")
         end
 
@@ -160,7 +160,7 @@ RSpec.describe "Pays", type: :request do
           params = valid_params.deep_merge(pay: { paid_at: "" })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
       end
 
@@ -169,14 +169,14 @@ RSpec.describe "Pays", type: :request do
           params = valid_params.deep_merge(pay: { preset_title_id: "" })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
 
         it "存在しないタイトルIDの場合、保存されないこと" do
           params = valid_params.deep_merge(pay: { preset_title_id: "0" })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
 
         it "他のユーザーのタイトルIDを送っても、保存されず、エラーメッセージが表示されること" do
@@ -184,7 +184,7 @@ RSpec.describe "Pays", type: :request do
           params = valid_params.deep_merge(pay: { preset_title_id: other_title.id })
 
           expect { post pays_path, params: params }.not_to change(Pay, :count)
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
           expect(response.body).to include("ゲームタイトルは選択できません")
         end
       end
@@ -813,6 +813,41 @@ RSpec.describe "Pays", type: :request do
 
       get new_pay_path
       expect(response.body).not_to include(notice_text)
+    end
+  end
+
+  describe "N+1問題の防止" do
+    let(:titles) { user.preset_titles.order(:id).to_a }
+
+    before { log_in_as(user) }
+
+    # ゲームタイトルを使い回して、日付を変えながら、記録を作る
+    def add_pays(count, day_offset: 0)
+      count.times do |i|
+        create(:pay, user: user, preset_title: titles[i % titles.size], amount: 1_000,
+                     paid_at: Date.new(2025, 10, 1 + day_offset + i))
+      end
+    end
+
+    it "月の一覧は、記録の件数が増えても、クエリの数が増えないこと" do
+      add_pays(1)
+      get pays_path(month: "2025-10") # 初回のみの処理を済ませるための、ウォームアップ
+
+      queries_for_one = count_queries { get pays_path(month: "2025-10") }
+
+      add_pays(5, day_offset: 1)
+      queries_for_six = count_queries { get pays_path(month: "2025-10") }
+
+      expect(queries_for_six).to eq(queries_for_one)
+    end
+
+    it "月の一覧に、複数のゲームタイトルの記録が並んでも、エラーにならず表示されること（Bulletの検出対象）" do
+      add_pays(6)
+
+      get pays_path(month: "2025-10")
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body.scan("🎮").size).to eq(6)
     end
   end
 end
