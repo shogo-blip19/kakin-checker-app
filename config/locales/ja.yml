@@ -1,12 +1,32 @@
 ja:
   top:
-    index:
+   index:
       catchphrase_line1: ガチャ結果に、後悔を残さない。
       catchphrase_line2: 罪悪感なく、ソシャゲの課金ペースを整える
       catchphrase_line3: “3タップ” 課金管理アプリ
       start_app: アプリを始める
-      description_card: アプリの説明するカード
-      usage_card: アプリの操作イメージ
+      go_home: ホームへ
+      login_hint: すでに登録済みの方は
+      login_link: ログイン
+      about_title: このアプリについて
+      about_1_title: 3タップで記録
+      about_1_body: ゲームの合間に、約10秒。タイトルと金額を選んで、登録するだけです。
+      about_2_title: 合計は、見たいときだけ
+      about_2_body: 記録した直後や、アプリを開いたときに、金額は表示されません。
+      about_3_title: 「円」ではなく「課金力」
+      about_3_body: 1円 = 1課金力。数字の重さをやわらげて、ペースを把握できます。
+      about_4_title: 予算は、やさしくお知らせ
+      about_4_body: 月の目標を決めておくと、超えたときに、責めずに、そっと知らせます。
+      usage_title: 使い方
+      step_1_title: 会員登録
+      step_1_body: メールアドレスとパスワード、よく課金するゲームのタイトルを、3つ登録します。予算は、あとからでも設定できます。
+      step_2_title: 課金したら、3タップで記録
+      step_2_body: 日付は、自動で今日になります。
+      tap_1: ① タイトルを選ぶ
+      tap_2: ② 金額を選ぶ
+      tap_3: ③ 登録
+      step_3_title: 振り返りたいときに、月を選ぶ
+      step_3_body: 選んだ月の履歴と、合計の課金力が、そこで、はじめて表示されます。
   shared:
     header:
       logo: 課金チェッカー
