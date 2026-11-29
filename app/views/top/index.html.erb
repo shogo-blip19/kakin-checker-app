@@ -1,19 +1,75 @@
-<div class="space-y-6">
-  <section class="flex min-h-48 flex-col items-center justify-between rounded-lg bg-card p-4 text-center">
-    <p class="text-base leading-6">
-      <%= t('top.index.catchphrase_line1') %><br>
-      <%= t('top.index.catchphrase_line2') %><br>
-      <%= t('top.index.catchphrase_line3') %>
-    </p>
-    <%= link_to t('top.index.start_app'), "users/new",
-          class: "flex h-20 w-52 items-center justify-center rounded-[20px] bg-primary text-2xl transition-colors hover:bg-primary/80" %>
+<%
+  card_class = "rounded-lg bg-card p-4"
+  heading_class = "mb-4 text-base font-medium"
+  cta_class = "flex h-20 w-52 items-center justify-center rounded-[20px] bg-primary text-2xl transition-colors hover:bg-primary/80"
+%>
+
+<div class="mx-auto w-full max-w-sm space-y-6">
+  <section class="<%= card_class %> flex min-h-48 flex-col items-center justify-between gap-4 text-center">
+    <h1 class="text-base leading-6">
+      🎮 <%= t(".catchphrase_line1") %><br>
+      <%= t(".catchphrase_line2") %><br>
+      <%= t(".catchphrase_line3") %>
+    </h1>
+
+    <div class="flex flex-col items-center gap-3">
+      <% if logged_in? %>
+        <%= link_to t(".go_home"), home_path, class: cta_class %>
+      <% else %>
+        <%= link_to t(".start_app"), new_user_path, class: cta_class %>
+        <p class="text-[11px] font-medium">
+          <%= t(".login_hint") %>
+          <%= link_to t(".login_link"), login_path, class: "underline transition-colors hover:text-primary/80" %>
+        </p>
+      <% end %>
+    </div>
   </section>
 
-  <section class="min-h-48 rounded-lg bg-card p-4">
-    <h2 class="text-base font-medium"><%= t('top.index.description_card') %></h2>
+  <section class="<%= card_class %>">
+    <h2 class="<%= heading_class %>">📱 <%= t(".about_title") %></h2>
+    <ul class="space-y-4 text-sm leading-6">
+      <% 1.upto(4) do |n| %>
+        <li>
+          <p class="font-medium"><%= t(".about_#{n}_title") %></p>
+          <p><%= t(".about_#{n}_body") %></p>
+        </li>
+      <% end %>
+    </ul>
   </section>
 
-  <section class="min-h-48 rounded-lg bg-card p-4">
-    <h2 class="text-base font-medium"><%= t('top.index.usage_card') %></h2>
+  <section class="<%= card_class %>">
+    <h2 class="<%= heading_class %>">🧭 <%= t(".usage_title") %></h2>
+    <ol class="space-y-5 text-sm leading-6">
+      <li class="flex gap-3">
+        <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-medium" aria-hidden="true">1</span>
+        <div>
+          <p class="font-medium"><%= t(".step_1_title") %></p>
+          <p><%= t(".step_1_body") %></p>
+        </div>
+      </li>
+
+      <li class="flex gap-3">
+        <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-medium" aria-hidden="true">2</span>
+        <div>
+          <p class="font-medium"><%= t(".step_2_title") %></p>
+          <p><%= t(".step_2_body") %></p>
+          <ul class="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium">
+            <li class="rounded-full bg-gray-400 px-3 py-1"><%= t(".tap_1") %></li>
+            <li aria-hidden="true">→</li>
+            <li class="rounded-full bg-gray-400 px-3 py-1"><%= t(".tap_2") %></li>
+            <li aria-hidden="true">→</li>
+            <li class="rounded-full bg-gray-400 px-3 py-1"><%= t(".tap_3") %></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="flex gap-3">
+        <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-medium" aria-hidden="true">3</span>
+        <div>
+          <p class="font-medium"><%= t(".step_3_title") %></p>
+          <p><%= t(".step_3_body") %></p>
+        </div>
+      </li>
+    </ol>
   </section>
 </div>
