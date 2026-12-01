@@ -146,13 +146,14 @@ RSpec.describe "Accounts", type: :request do
         expect(response.body).to include("ユーザー情報編集")
       end
 
-      it "他のユーザーと重複するメールアドレスには、変更できないこと" do
+      it "他のユーザーと重複するメールアドレスには、変更できず、登録済みと分かる文言が表示されないこと" do
         other_user
 
         expect { update_account({ email: "other@example.com" }) }.not_to change { user.reload.email }
 
         expect(response).to have_http_status(:unprocessable_content)
-        expect(response.body).to include("メールアドレスはすでに存在します")
+        expect(response.body).to include(I18n.t("shared.error_messages.try_again"))
+        expect(response.body).not_to include("すでに存在")
       end
 
       it "新しいパスワードが8文字未満なら、更新されないこと" do

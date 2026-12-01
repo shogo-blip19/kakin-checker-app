@@ -79,6 +79,17 @@ end
     end
 
     context "無効なパラメータの場合" do
+      it "すでに登録されているメールアドレスでは、登録されず、登録済みと分かる文言が表示されないこと" do
+        create(:user, email: "taken@example.com")
+        params = valid_params.deep_merge(user: { email: "taken@example.com" })
+
+        expect { post users_path, params: params }.not_to change(User, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include(I18n.t("shared.error_messages.try_again"))
+        expect(response.body).not_to include("すでに存在")
+      end
+
       it "登録に失敗したとき、ログイン状態にならないこと" do
         post users_path, params: valid_params.deep_merge(user: { email: "" })
         get home_path
@@ -93,13 +104,7 @@ end
         expect(response.body).to include("メールアドレスを入力してください")
       end
 
-      it "メールアドレスが重複している場合、ユーザー、プリセットタイトル、予算が作成されないこと" do
-        create(:user, email: "test@example.com")
-        expect {
-          post users_path, params: valid_params.deep_merge(user: { email: "test@example.com" })
-        }.not_to change { [ User.count, PresetTitle.count, Budget.count ] }
-        expect(response.body).to include("メールアドレスはすでに存在します")
-      end
+
 
       it "プリセットタイトルが3件未満の場合、ユーザー、プリセットタイトル、予算が作成されないこと" do
         params = valid_params.deep_dup
