@@ -18,11 +18,12 @@
 
 <h1 class="mb-8 text-center text-[32px] leading-10"><%= t(".heading") %></h1>
 
-<% if @user.errors.any? %>
+<% messages = public_error_messages(@user) %>
+<% if messages.any? %>
   <div id="error_explanation" class="mx-auto mb-6 w-full max-w-xs rounded border border-red-400 bg-red-950 p-4 text-sm">
-    <h2 class="mb-2 font-bold"><%= t(".error_header", count: @user.errors.count) %></h2>
+    <h2 class="mb-2 font-bold"><%= t(".error_header", count: messages.size) %></h2>
     <ul class="list-disc pl-5">
-      <% @user.errors.full_messages.each do |message| %>
+      <% messages.each do |message| %>
         <li><%= message %></li>
       <% end %>
     </ul>

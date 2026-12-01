@@ -41,6 +41,8 @@ ja:
       top: TOP
       record: 課金登録
       history: 課金履歴
+    error_messages:
+      try_again: 入力内容をご確認のうえ、もう一度お試しください。
 
   users:
       new:
