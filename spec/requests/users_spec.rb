@@ -36,6 +36,17 @@ RSpec.describe "Users", type: :request do
       get new_user_path
       expect(response.body).to include("新規登録")
     end
+
+    it "1画面目に、入力確認のための目印（ターゲット、エラー表示欄、文言）が出力されること" do
+      get new_user_path
+
+      body = response.body
+      expect(body).to include('data-step-target="password"')
+      expect(body).to include('data-step-target="confirmation"')
+      expect(body).to include(%(data-step-mismatch-message-value="#{I18n.t('users.new.password_mismatch')}"))
+      expect(body.scan("data-error").size).to eq(3)
+      expect(body).to include("blur-&gt;step#touch input-&gt;step#revalidate")
+    end
   end
 
 
