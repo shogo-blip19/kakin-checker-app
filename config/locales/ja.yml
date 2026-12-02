@@ -60,6 +60,7 @@ ja:
         game_title_placeholder: ゲームタイトル
         amount_placeholder: あなたの月に抑えたい予算
         error_header: "%{count}件のエラーが発生しました。"
+        password_mismatch: 確認用のパスワードが一致しません。
       create:
         success: ユーザー登録が完了しました。
         failure: ユーザー登録に失敗しました。入力内容を確認してください。
