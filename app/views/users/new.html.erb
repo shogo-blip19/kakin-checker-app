@@ -8,46 +8,56 @@
   number = 0
 %>
 
-<div data-controller="step" data-step-index-value="<%= @initial_step %>">
+<div data-controller="step" data-step-index-value="<%= @initial_step %>"
+     data-step-mismatch-message-value="<%= t('.password_mismatch') %>">
   <div class="mb-6 text-center">
     <h1 class="text-[32px] leading-10"><%= t(".heading") %></h1>
     <p data-step-target="subtitle" class="text-[24px] text-base font-medium">Step 1/3 - <%= t(".step_title_1") %></p>
   </div>
 
 
-<% messages = public_error_messages(@user) %>
-<% if messages.any? %>
-  <div id="error_explanation" class="mb-6 rounded border border-red-400 bg-red-950 p-4 text-sm">
-    <h2 class="mb-2 font-bold">
-      <%= t('users.new.error_header', count: messages.size) %>
-    </h2>
-    <ul class="list-disc pl-5">
-      <% messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
+  <% messages = public_error_messages(@user) %>
+    <% if messages.any? %>
+    <div id="error_explanation" class="mb-6 rounded border border-red-400 bg-red-950 p-4 text-sm">
+      <h2 class="mb-2 font-bold">
+        <%= t('users.new.error_header', count: messages.size) %>
+      </h2>
+      <ul class="list-disc pl-5">
+        <% messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
   </div>
 <% end %>
 
 <%= form_with model: @user, novalidate: true, class: "mx-auto w-full max-w-xs",
         data: { step_target: "form" } do |f| %>
-
+          
     <%# パネル1：ユーザー情報 %>
     <div data-step-target="panel" data-step-title="<%= t('.step_title_1') %>" class="space-y-6">
-      <div>
+      <div data-field>
         <%= f.label :email, class: label_class %>
         <%= f.email_field :email, required: true, autofocus: true, autocomplete: "email",
-              placeholder: t(".email_placeholder"), class: field_class %>
+              placeholder: t(".email_placeholder"), class: field_class,
+              aria: { describedby: "email_error" },
+              data: { action: "blur->step#touch input->step#revalidate" } %>
+        <p id="email_error" data-error role="alert" class="mt-1 hidden text-xs text-red-400"></p>
       </div>
-      <div>
+      <div data-field>
         <%= f.label :password, class: label_class %>
         <%= f.password_field :password, required: true, minlength: 8, autocomplete: "new-password",
-              placeholder: t(".password_placeholder"), class: field_class %>
+              placeholder: t(".password_placeholder"), class: field_class,
+              aria: { describedby: "password_error" },
+              data: { step_target: "password", action: "blur->step#touch input->step#revalidate" } %>
+        <p id="password_error" data-error role="alert" class="mt-1 hidden text-xs text-red-400"></p>
       </div>
-      <div>
+      <div data-field>
         <%= f.label :password_confirmation, class: label_class %>
         <%= f.password_field :password_confirmation, required: true, autocomplete: "new-password",
-              placeholder: t(".password_confirmation_placeholder"), class: field_class %>
+              placeholder: t(".password_confirmation_placeholder"), class: field_class,
+              aria: { describedby: "password_confirmation_error" },
+              data: { step_target: "confirmation", action: "blur->step#touch input->step#revalidate" } %>
+        <p id="password_confirmation_error" data-error role="alert" class="mt-1 hidden text-xs text-red-400"></p>
       </div>
       <button type="button" data-action="click->step#next" class="<%= primary_class %>">次へ</button>
     </div>
