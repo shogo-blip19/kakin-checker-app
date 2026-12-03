@@ -206,6 +206,8 @@ ja:
       titles_title: 登録ゲームタイトル管理
       titles_edit: タイトルの編集
       logout: ログアウト
+      user_email: メールアドレス
+      title_item: ゲームタイトル%{number}
 
   budgets:
     not_set: 予算がまだ設定されていません。
