@@ -1,8 +1,9 @@
 <header class="bg-bar">
   <div class="mx-auto flex h-14 max-w-md items-center justify-between px-4">
-    <%= link_to t(".logo"), (logged_in? ? home_path : root_path),
-          class: "text-base transition-colors hover:text-primary/80" %>
-    <nav class="flex items-center gap-3 text-[11px] font-medium">
+ <%= link_to root_path, class: "flex items-center gap-2" do %>
+  <%= image_tag "logo.svg", alt: "", class: "size-8" %>
+  <span class="font-logo text-xl font-extrabold tracking-wide">課金チェッカー</span>
+<% end %>
       <% if logged_in? %>
         <%= link_to mypage_path, title: current_user.email, aria: { label: t(".mypage") },
               class: "flex size-8 items-center justify-center rounded-full bg-white text-sm text-[#4f378a] transition-opacity hover:opacity-80" do %>
