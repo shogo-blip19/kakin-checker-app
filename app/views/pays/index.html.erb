@@ -14,21 +14,23 @@
   </h1>
 
   <h2 class="mb-3 text-base font-medium">💪 <%= t(".total_title") %></h2>
-  <p class="mb-8 rounded-lg bg-card px-4 py-6 text-center text-2xl"><%= kakin_power(@total) %></p>
-
+ <p class="mb-8 rounded-lg bg-card px-4 py-6 text-center">
+  <span class="text-3xl font-bold text-white"><%= number_with_delimiter(@total) %></span>
+  <span class="text-sm font-medium"><%= t(".total_unit") %></span>
+</p>
   
 
   <h2 class="mb-3 text-base font-medium">🎯 <%= t(".budget_title") %></h2>
   <div class="mb-8 rounded-lg bg-card px-4 py-4 text-sm">
     <% if @budget %>
-      <p class="mb-2 text-[11px] font-medium">
+      <p class="mb-3 text-base font-medium">
         <%= t(".progress", total: number_with_delimiter(@total), budget: kakin_power(@budget.amount),
               percent: @budget.progress_percent(@total)) %>
       </p>
       <div role="progressbar" aria-valuemin="0" aria-valuemax="100"
            aria-valuenow="<%= @budget.bar_percent(@total) %>"
            class="h-2 w-full overflow-hidden rounded-full bg-dark">
-        <div class="h-full rounded-full <%= @budget.over?(@total) ? "bg-amber-400" : "bg-primary" %>"
+       <div class="h-full rounded-full <%= @budget.over?(@total) ? "bg-amber-400" : "bg-neon" %>"
              style="width: <%= @budget.bar_percent(@total) %>%"></div>
       </div>
       <%= link_to t(".budget_edit"), edit_budget_path,
