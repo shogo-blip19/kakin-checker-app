@@ -66,6 +66,7 @@ ja:
         failure: ユーザー登録に失敗しました。入力内容を確認してください。
   
   pays:
+    
     power: "%{amount}課金力"
     form:
       label_title: 1.ゲームタイトルを選択
@@ -106,6 +107,7 @@ ja:
       budget_edit: 編集・削除
       budget_title: 目標予算との比較
       progress: "進捗 : %{total}/%{budget}（%{percent}%）"
+      total_unit: 課金力
     destroy:
       success: 課金データを削除しました。
   

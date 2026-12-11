@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #28A76E;
+  
+  --color-primary: #28A76E;   /* そのまま */
+  --color-neon: #00E676;      /* 追加:暗い背景の上で目立たせる蛍光の緑 */
+
   --color-dark: #121212;
   --color-card: #565656;
   --color-bar: #374151;

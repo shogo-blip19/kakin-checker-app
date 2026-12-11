@@ -463,13 +463,13 @@ RSpec.describe "Pays", type: :request do
         get pays_path(month: "2025-10")
 
         expect(response.body).to include(I18n.t("pays.index.total_title"))
-        expect(response.body).to include(">13,000課金力<")
+        expect(response.body).to include(">13,000<")
       end
 
       it "記録がない月の合計は、0課金力と表示されること" do
         get pays_path(month: "2025-10")
 
-        expect(response.body).to include(">0課金力<")
+        expect(response.body).to include(">0<")
       end
     end
   end
@@ -667,14 +667,14 @@ RSpec.describe "Pays", type: :request do
         follow_redirect!
 
         expect(response.body.scan(/💪 ([\d,]+)課金力/).flatten).to eq([ "3,000" ])
-        expect(response.body).to include(">3,000課金力<")
+        expect(response.body).to include(">3,000<")
       end
 
       it "月の最後の記録を削除すると、その月の合計は0課金力になること" do
         delete pay_path(pay)
         follow_redirect!
 
-        expect(response.body).to include(">0課金力<")
+        expect(response.body).to include(">0<")
         expect(response.body).to include(I18n.t("pays.index.empty"))
       end
 
