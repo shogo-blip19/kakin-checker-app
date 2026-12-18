@@ -22,4 +22,8 @@ Rails.application.routes.draw do
   delete "logout", to: "sessions#destroy"
 
   get "home", to: "home#index"
+
+  if Rails.env.development?
+    mount LetterOpenerWeb::Engine, at: "/letter_opener"
+  end
 end
