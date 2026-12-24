@@ -15,6 +15,8 @@ Rails.application.routes.draw do
 
   resource :mypage, only: :show
 
+  resources :password_resets, only: %i[ new create edit update ], param: :token
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   get "login", to: "sessions#new"
