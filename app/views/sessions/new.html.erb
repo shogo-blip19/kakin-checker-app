@@ -21,4 +21,10 @@
   </div>
 
   <%= submit_tag t(".submit"), class: "w-full cursor-pointer rounded-lg bg-primary px-4 py-3 text-lg hover:bg-primary/80" %>
+
+
+  <p class="mt-4 text-center">
+    <%= link_to t(".forgot_password"), new_password_reset_path,
+          class: "text-[13px] font-medium underline transition-colors hover:text-primary/80" %>
+  </p>
 <% end %>
