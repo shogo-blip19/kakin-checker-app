@@ -10,6 +10,12 @@ RSpec.describe "Sessions", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("ログイン")
     end
+
+    it "パスワードを忘れた方へのリンクが表示されること" do
+      get login_path
+
+      expect(response.body).to include(new_password_reset_path)
+    end
   end
 
   describe "POST /login" do
