@@ -164,6 +164,7 @@ ja:
       submit: ログイン
       email_placeholder: あなたのメールアドレス
       password_placeholder: あなたのパスワード
+      forgot_password: パスワードを忘れた方はこちら
     create:
       success: ログインしました。
       failure: メールアドレスまたはパスワードが正しくありません。
@@ -270,3 +271,25 @@ ja:
       error_header: "%{count}件のエラーが発生しました。"
     update:
       success: ゲームタイトルを更新しました。
+
+  password_resets:
+    invalid_token: リンクが無効か、有効期限が切れています。もう一度お試しください。
+    rate_limited: 短時間にリクエストが集中しています。しばらくしてからお試しください。
+    new:
+      title: パスワードの再設定
+      heading: パスワードの再設定
+      description: 登録したメールアドレスを入力してください。パスワード再設定用のリンクをお送りします。
+      email: メールアドレス
+      submit: 再設定メールを送る
+      back: ログイン画面に戻る
+    create:
+      sent: 登録されているメールアドレスの場合、再設定用のメールを送信しました。届かない場合は、迷惑メールフォルダもご確認ください。
+    edit:
+      title: 新しいパスワードの設定
+      heading: 新しいパスワードの設定
+      password: 新しいパスワード
+      password_confirmation: 新しいパスワード(確認)
+      submit: パスワードを変更する
+    update:
+      success: パスワードを変更しました。新しいパスワードでログインしてください。
+    
