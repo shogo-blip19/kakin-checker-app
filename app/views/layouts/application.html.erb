@@ -19,6 +19,12 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <% if Rails.env.production? %>
+      <script
+        src="https://js.sentry-cdn.com/62f94bb85e6b1c611f243b4492b0bbbf.min.js"
+        crossorigin="anonymous">
+      </script>
+    <% end %>
     <%= javascript_importmap_tags %>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
