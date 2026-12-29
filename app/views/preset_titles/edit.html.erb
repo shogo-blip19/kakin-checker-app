@@ -30,8 +30,9 @@
   </div>
 <% end %>
 
+<% saved, added = @user.preset_titles.partition(&:persisted?) %>
 <%= form_with model: @user, url: preset_titles_path, class: "mx-auto w-full max-w-xs space-y-6" do |f| %>
-  <%= f.fields_for :preset_titles, @user.preset_titles.sort_by(&:id) do |tf| %>
+  <%= f.fields_for :preset_titles, saved.sort_by(&:id) + added do |tf| %>
     <div>
       <%= tf.label :game_title, "#{PresetTitle.human_attribute_name(:game_title)}#{circled[number]}",
             class: "mb-1 block text-sm font-medium" %>

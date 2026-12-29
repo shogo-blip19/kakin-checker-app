@@ -144,6 +144,8 @@ ja:
           attributes:
             preset_titles:
               wrong_length: は%{count}件にしてください
+              too_long: は%{count}件までです
+              duplicated: に同じタイトルがあります
           
         pay:
           attributes:

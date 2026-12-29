@@ -29,6 +29,29 @@ RSpec.describe User, type: :model do
         expect(user).to be_invalid
         expect(user.errors[:preset_titles]).to be_present
       end
+
+      it "更新で20件までは有効であること" do
+        user = create(:user)
+        17.times { |i| user.preset_titles.build(game_title: "追加タイトル##{i}") }
+
+        expect(user).to be_valid(:update)
+      end
+
+      it "更新で21件以上は無効であること" do
+        user = create(:user)
+        18.times { |i| user.preset_titles.build(game_title: "追加タイトル##{i}") }
+
+        expect(user).to be_invalid(:update)
+        expect(user.errors[:preset_titles]).to include("は20件までです")
+      end
+
+      it "preset_titlesのタイトルが重複している場合は無効であること" do
+        user = build(:user)
+        user.preset_titles.first.game_title = user.preset_titles.second.game_title
+
+        expect(user).to be_invalid
+        expect(user.errors[:preset_titles]).to include("に同じタイトルがあります")
+      end
     end
 
     context "emailのバリデーション" do

@@ -9,8 +9,8 @@ FactoryBot.define do
     end
 
     after(:build) do |user, evaluator|
-      evaluator.preset_titles_count.times do
-        user.preset_titles.build(game_title: "タイトル")
+      evaluator.preset_titles_count.times do |i|
+        user.preset_titles.build(game_title: "タイトル#{i + 1}")
       end
     end
   end
