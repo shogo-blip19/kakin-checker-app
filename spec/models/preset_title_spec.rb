@@ -36,5 +36,11 @@ RSpec.describe PresetTitle, type: :model do
       preset_title = build(:preset_title, game_title: "a" * 20)
       expect(preset_title).to be_valid
     end
+
+    it "game_titleの前後の空白が削除されること" do
+      preset_title = build(:preset_title, game_title: "  タイトル  ")
+      preset_title.valid?
+      expect(preset_title.game_title).to eq("タイトル")
+    end
   end
 end

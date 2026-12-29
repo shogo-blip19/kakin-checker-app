@@ -30,4 +30,14 @@ class User < ApplicationRecord
   def default_preset_title
     pays.order(created_at: :desc, id: :desc).first&.preset_title || preset_titles.order(:id).first
   end
+
+  validate :preset_titles_must_be_unique,
+    if: -> { preset_titles.any? { |t| t.new_record? || t.game_title_changed? } }
+
+  private
+
+  def preset_titles_must_be_unique
+    titles = preset_titles.map(&:game_title).compact_blank
+    errors.add(:preset_titles, :duplicated) if titles.uniq.size != titles.size
+  end
 end

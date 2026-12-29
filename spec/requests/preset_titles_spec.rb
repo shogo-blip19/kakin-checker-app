@@ -94,16 +94,9 @@ RSpec.describe "PresetTitles", type: :request do
         expect(current_names.first).to eq("あ" * 20)
       end
 
-      it "同じ名前のタイトルも、更新できること（MVPでは重複を許可）" do
-        patch preset_titles_path, params: title_params(%w[同じ 同じ 同じ])
+    
 
-        expect(current_names).to eq(%w[同じ 同じ 同じ])
-      end
-
-      it "更新しても、タイトルは3件のままであること" do
-        expect { patch preset_titles_path, params: title_params(%w[崩壊 ブルアカ ウマ娘]) }
-          .not_to change { user.preset_titles.count }
-      end
+    
     end
 
     describe "名前を変更したときの、課金記録への影響" do

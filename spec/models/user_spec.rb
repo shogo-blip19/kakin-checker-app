@@ -44,6 +44,14 @@ RSpec.describe User, type: :model do
         expect(user).to be_invalid(:update)
         expect(user.errors[:preset_titles]).to include("は20件までです")
       end
+
+      it "preset_titlesのタイトルが重複している場合は無効であること" do
+        user = build(:user)
+        user.preset_titles.first.game_title = user.preset_titles.second.game_title
+
+        expect(user).to be_invalid
+        expect(user.errors[:preset_titles]).to include("に同じタイトルがあります")
+      end
     end
 
     context "emailのバリデーション" do
