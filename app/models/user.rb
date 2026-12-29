@@ -6,8 +6,13 @@ class User < ApplicationRecord
     validates :password_confirmation, presence: true
   end
   has_many :pays, dependent: :destroy # プリセットタイトルを先に削除するとpaysの参照エラーになるのでこの順番にする
+
   has_many :preset_titles, dependent: :destroy
+
+  MAX_PRESET_TITLES = 20
   validates :preset_titles, length: { is: 3 }, on: :create
+  validates :preset_titles, length: { maximum: MAX_PRESET_TITLES }, on: :update
+
   has_one :budget, dependent: :destroy
 
   accepts_nested_attributes_for :preset_titles
