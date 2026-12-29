@@ -94,9 +94,29 @@ RSpec.describe "PresetTitles", type: :request do
         expect(current_names.first).to eq("あ" * 20)
       end
 
-    
+      it "空の入力欄は無視され、更新されないこと" do
+        params = { user: { preset_titles_attributes: { "0" => { id: titles[0].id, game_title: "" } } } }
 
-    
+        patch preset_titles_path, params: params
+
+        expect(current_names).to eq(original_names)
+      end
+
+      it "前後の空白は削除されて、更新されること" do
+        patch preset_titles_path, params: title_params([ "  崩壊  ", "スタレ", "FGO" ])
+
+        expect(current_names.first).to eq("崩壊")
+      end
+
+     it "21件目のタイトルは、更新されず、エラーになること" do
+        names = original_names + Array.new(18) { |i| "追加タイトル#{i}" }
+
+        expect { patch preset_titles_path, params: title_params(names) }
+          .not_to change(PresetTitle, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("プリセットタイトルは20件までです")
+      end
     end
 
     describe "名前を変更したときの、課金記録への影響" do
@@ -169,14 +189,7 @@ RSpec.describe "PresetTitles", type: :request do
         expect(current_names).to eq(original_names)
       end
 
-      it "idのないタイトル（新規の追加）は、無視され、タイトルが増えないこと" do
-        params = title_params(%w[崩壊 ブルアカ ウマ娘])
-        params[:user][:preset_titles_attributes]["3"] = { game_title: "4つ目" }
 
-        expect { patch preset_titles_path, params: params }.not_to change(PresetTitle, :count)
-
-        expect(current_names).to eq(%w[崩壊 ブルアカ ウマ娘])
-      end
 
       it "_destroyを送っても、タイトルは削除されないこと" do
         params = title_params(original_names)

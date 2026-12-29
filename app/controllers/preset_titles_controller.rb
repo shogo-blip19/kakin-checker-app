@@ -19,10 +19,13 @@ class PresetTitlesController < ApplicationController
       @user = User.find(current_user.id)
     end
 
-    # 受け取るのは、既存のタイトルの id と game_title だけ。idのないもの（新しいタイトルの追加）は、無視する
-    def user_params
-      permitted = params.require(:user).permit(preset_titles_attributes: %i[id game_title])
-      titles = permitted[:preset_titles_attributes].to_h.select { |_, title| title[:id].present? }
-      { preset_titles_attributes: titles }
+  # 受け取るのは、既存のタイトルの id と game_title だけ。idのないもの（新しいタイトルの追加）は、無視する
+  # 受け取るのは id と game_title だけ。追加欄のうち、何も入力されていないものは無視する
+  def user_params
+    permitted = params.require(:user).permit(preset_titles_attributes: %i[id game_title])
+    titles = permitted[:preset_titles_attributes].to_h.reject do |_, title|
+      title[:id].blank? && title[:game_title].blank?
     end
+    { preset_titles_attributes: titles }
+  end
 end
