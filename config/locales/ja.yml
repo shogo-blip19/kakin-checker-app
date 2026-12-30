@@ -271,6 +271,7 @@ ja:
       submit: 更新
       cancel: キャンセル
       error_header: "%{count}件のエラーが発生しました。"
+      add: ＋追加
     update:
       success: ゲームタイトルを更新しました。
 
