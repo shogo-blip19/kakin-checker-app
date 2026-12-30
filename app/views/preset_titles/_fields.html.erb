@@ -3,7 +3,8 @@
         class: "mb-1 block text-sm font-medium" %>
   <div class="rounded-lg bg-card p-3">
     <%= tf.text_field :game_title, required: tf.object.persisted?, maxlength: 20,
-          placeholder: t(".placeholder", default: t("preset_titles.edit.placeholder")),
-          class: "w-full rounded-lg border border-[#d9d9d9] bg-white px-4 py-3 text-base text-black placeholder:text-[#b3b3b3]" %>
+      placeholder: t(".placeholder", default: t("preset_titles.edit.placeholder")),
+      data: { original_title: (tf.object.game_title_in_database if @used_title_ids.include?(tf.object.id)) },
+      class: "w-full rounded-lg border border-[#d9d9d9] bg-white px-4 py-3 text-base text-black placeholder:text-[#b3b3b3]" %>
   </div>
 </div>

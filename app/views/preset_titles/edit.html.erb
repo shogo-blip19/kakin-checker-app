@@ -15,7 +15,8 @@
   <% end %>
 </div>
 
-<h1 class="mb-8 text-center text-[32px] leading-10"><%= t(".heading") %></h1>
+<h1 class="mb-3 text-center text-[32px] leading-10"><%= t(".heading") %></h1>
+<p class="mx-auto mb-6 w-full max-w-xs text-xs"><%= t(".add_hint") %></p>
 
 <% if @user.errors.any? %>
   <div id="error_explanation" class="mx-auto mb-6 w-full max-w-xs rounded border border-red-400 bg-red-950 p-4 text-sm">
@@ -30,7 +31,9 @@
 
 <% saved, added = @user.preset_titles.partition(&:persisted?) %>
 <%= form_with model: @user, url: preset_titles_path, class: "mx-auto w-full max-w-xs space-y-6",
-      data: { controller: "title-fields", title_fields_max_value: User::MAX_PRESET_TITLES } do |f| %>
+      data: { controller: "title-fields", action: "submit->title-fields#confirmRename",
+        title_fields_max_value: User::MAX_PRESET_TITLES,
+        title_fields_message_value: t(".rename_confirm") } do |f| %>
 
   <div data-title-fields-target="list" class="space-y-6">
     <% (saved.sort_by(&:id) + added).each_with_index do |title, i| %>

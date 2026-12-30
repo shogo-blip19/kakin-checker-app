@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["template", "list", "field", "button"]
-  static values = { max: Number }
+  static values = { max: Number, message: String }
 
   connect() {
     this.toggleButton()
@@ -24,4 +24,15 @@ export default class extends Controller {
   toggleButton() {
     this.buttonTarget.hidden = this.fieldTargets.length >= this.maxValue
   }
+
+
+  confirmRename(event) {
+  const inputs = [...this.element.querySelectorAll("input[data-original-title]")]
+  const renamed = inputs.some((input) => input.value.trim() !== input.dataset.originalTitle.trim())
+
+  if (renamed && !window.confirm(this.messageValue)) {
+    event.preventDefault()
+    }
+  }
+
 }

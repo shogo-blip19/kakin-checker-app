@@ -1,6 +1,7 @@
 class PresetTitlesController < ApplicationController
   before_action :require_login
   before_action :set_user
+  before_action :set_used_title_ids
 
   def edit
   end
@@ -28,4 +29,11 @@ class PresetTitlesController < ApplicationController
     end
     { preset_titles_attributes: titles }
   end
+
+  # 課金記録があるタイトルのidを、1回のSQLでまとめて取り出す
+  def set_used_title_ids
+    @used_title_ids = current_user.pays.distinct.pluck(:preset_title_id)
+  end
+
+  
 end
