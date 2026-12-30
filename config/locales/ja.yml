@@ -271,6 +271,9 @@ ja:
       submit: 更新
       cancel: キャンセル
       error_header: "%{count}件のエラーが発生しました。"
+      add: ＋追加
+      add_hint: 別のゲームは、名前を書き換えずに「＋追加」で登録してください。
+      rename_confirm: 名前を変えると、過去の記録の表示も変わります。更新しますか？
     update:
       success: ゲームタイトルを更新しました。
 
