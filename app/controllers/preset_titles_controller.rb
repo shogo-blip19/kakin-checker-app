@@ -34,6 +34,4 @@ class PresetTitlesController < ApplicationController
   def set_used_title_ids
     @used_title_ids = current_user.pays.distinct.pluck(:preset_title_id)
   end
-
-  
 end

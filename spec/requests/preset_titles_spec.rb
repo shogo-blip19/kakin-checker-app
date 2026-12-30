@@ -63,6 +63,15 @@ RSpec.describe "PresetTitles", type: :request do
         expect(response.body).not_to include(I18n.t("shared.nav.record"))
         expect(response.body).to include(%(href="#{mypage_path}"))
       end
+
+      it "記録があるタイトルの欄だけに、元の名前が付くこと" do
+        create(:pay, user: user, preset_title: titles.first)
+
+        get edit_preset_titles_path
+
+        expect(response.body).to include('data-original-title="原神"')
+        expect(response.body).not_to include('data-original-title="スタレ"')
+      end
     end
 
     describe "PATCH /preset_titles（成功する場合）" do
