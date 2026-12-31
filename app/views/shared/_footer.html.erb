@@ -1,5 +1,8 @@
 <footer class="bg-bar">
-  <div class="mx-auto max-w-md px-4 py-4 text-center text-[11px] font-medium transition-colors hover:text-primary/80">
-    <a href="#"><%= t('shared.footer.terms') %></a> | <a href="#"><%= t('shared.footer.privacy') %></a> | <a href="#"><%= t('shared.footer.contact') %></a>
+  <% link_class = "transition-colors hover:text-primary/80" %>
+  <div class="mx-auto max-w-md px-4 py-4 text-center text-[11px] font-medium">
+    <%= link_to t('shared.footer.terms'), terms_path, class: link_class %> |
+    <%= link_to t('shared.footer.privacy'), privacy_path, class: link_class %> |
+    <%= link_to t('shared.footer.contact'), contact_form_url, target: "_blank", rel: "noopener", class: link_class %>
   </div>
 </footer>

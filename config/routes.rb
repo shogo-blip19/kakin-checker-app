@@ -25,6 +25,11 @@ Rails.application.routes.draw do
 
   get "home", to: "home#index"
 
+
+  get "terms", to: "pages#terms"
+
+  get "privacy", to: "pages#privacy"
+
   if Rails.env.development?
     mount LetterOpenerWeb::Engine, at: "/letter_opener"
   end

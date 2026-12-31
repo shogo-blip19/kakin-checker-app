@@ -1,0 +1,50 @@
+<% content_for :title, t(".title") %>
+
+<article class="mx-auto max-w-md space-y-6 px-4 py-6 text-sm leading-7">
+  <h1 class="text-2xl font-bold"><%= t(".title") %></h1>
+  <p>この利用規約は、「課金チェッカー」(以下「本サービス」)の利用条件を定めるものです。利用者は、本規約に同意のうえ本サービスを利用してください。</p>
+
+  <section>
+    <h2 class="font-bold">1. サービスの内容</h2>
+    <p>本サービスは、ゲームの課金を利用者自身が記録し、振り返るためのものです。記録の正確性は利用者の入力によります。未成年の方は、保護者の同意を得て利用してください。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">2. アカウントの管理</h2>
+    <p>メールアドレスとパスワードは、利用者自身の責任で管理してください。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">3. 禁止事項</h2>
+    <ul class="list-disc pl-5">
+      <li>法令または公序良俗に反する行為</li>
+      <li>他人のアカウントやメールアドレスを使う行為</li>
+      <li>不正アクセスや、サーバーに過度な負荷をかける行為</li>
+      <li>本サービスの運営を妨げる行為</li>
+    </ul>
+    <p>違反した場合、事前の通知なく利用を停止することがあります。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">4. サービスの変更・終了</h2>
+    <p>運営者は、本サービスの内容を変更し、または提供を終了することがあります。終了する場合は、緊急時を除き、事前に本サービス上でお知らせします。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">5. 免責事項</h2>
+    <p>本サービスは無料で提供しており、不具合や停止がないこと、データが失われないことを保証するものではありません。本サービスの利用で利用者に損害が生じた場合、運営者に故意または重大な過失があるときを除き、運営者の賠償責任は、通常生じる直接の損害の範囲に限ります。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">6. 規約の変更</h2>
+    <p>本規約を変更する場合は、変更内容と適用日を本サービス上でお知らせします。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">7. 準拠法</h2>
+    <p>本規約は日本法に準拠します。</p>
+  </section>
+
+  <p><%= link_to "お問い合わせ", contact_form_url, target: "_blank", rel: "noopener", class: "underline" %></p>
+  <p class="text-right">制定日:2027年1月1日</p>
+</article>
