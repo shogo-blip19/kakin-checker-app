@@ -297,4 +297,10 @@ ja:
       submit: パスワードを変更する
     update:
       success: パスワードを変更しました。新しいパスワードでログインしてください。
+
+  pages:
+    terms:
+      title: 利用規約
+    privacy:
+      title: プライバシーポリシー
     

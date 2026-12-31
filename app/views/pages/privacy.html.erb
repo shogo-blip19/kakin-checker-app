@@ -1,0 +1,65 @@
+<% content_for :title, t(".title") %>
+
+<article class="mx-auto max-w-md space-y-6 px-4 py-6 text-sm leading-7">
+  <h1 class="text-2xl font-bold"><%= t(".title") %></h1>
+
+  <section>
+    <h2 class="font-bold">1. 取得する情報</h2>
+    <ul class="list-disc pl-5">
+      <li>メールアドレス、パスワード(暗号化して保存します)</li>
+      <li>ゲームタイトル、課金の金額と日付、月の予算</li>
+      <li>エラー発生時の情報(画面のURL、ブラウザの種類、IPアドレス等が含まれる場合があります)</li>
+      <li>ログイン状態を保つためのCookie</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="font-bold">2. 利用目的</h2>
+    <ul class="list-disc pl-5">
+      <li>本サービスの提供、本人の確認</li>
+      <li>パスワード再設定メールの送信</li>
+      <li>不具合の調査と改善、不正利用の防止</li>
+      <li>お問い合わせへの対応</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="font-bold">3. 外部サービスの利用</h2>
+    <p>次のサービスを利用しており、情報が日本国外のサーバーで扱われる場合があります。</p>
+    <ul class="list-disc pl-5">
+      <li>Render(サーバーとデータベース/〔国名〕)</li>
+      <li>Gmail(メールの送信、Google社)</li>
+      <li>Sentry(エラーの検知/〔国名〕)</li>
+      <li>Google Fonts(文字の表示。閲覧時にIPアドレス等がGoogle社に送信されます)</li>
+      <li>Googleフォーム(お問い合わせ)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="font-bold">4. 第三者への提供</h2>
+    <p>法令に基づく場合などを除き、本人の同意なく個人情報を第三者に提供しません。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">5. 安全管理</h2>
+    <p>通信の暗号化、パスワードの暗号化、管理画面へのアクセスの制限などを行います。詳しい内容は、お問い合わせに応じてお答えします。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">6. 開示・訂正・削除など</h2>
+    <p>ご自身の情報の開示、訂正、利用停止、アカウントの削除を希望する場合は、お問い合わせフォームからご連絡ください。ご本人であることを確認のうえ対応します。苦情もこちらで受け付けます。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">7. 運営者</h2>
+    <p>本サービスは個人が運営しています。運営者の氏名・住所は、ご本人からの求めに応じて遅滞なくお答えします。</p>
+  </section>
+
+  <section>
+    <h2 class="font-bold">8. 改定</h2>
+    <p>内容を変更する場合は、本サービス上でお知らせします。</p>
+  </section>
+
+  <p><%= link_to "お問い合わせ", contact_form_url, target: "_blank", rel: "noopener", class: "underline" %></p>
+  <p class="text-right">制定日:2027年1月1日</p>
+</article>
